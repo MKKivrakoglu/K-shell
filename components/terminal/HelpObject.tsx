@@ -1,6 +1,6 @@
 import { ReactNode } from "react";
 import TerminalResponse from "./TerminalResponse";
-import { COMMAND_DESCRIPTION } from "@/constants/terminal";
+import { COMMAND_DESCRIPTION } from "@/lib/terminal/commands";
 
 
 export const helpResponse: ReactNode = (

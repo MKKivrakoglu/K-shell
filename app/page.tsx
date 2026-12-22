@@ -1,9 +1,7 @@
-import Terminal from "@/components/Terminal";
+import PortfolioLanding from "@/components/PortfolioLanding";
 
 export default function Home() {
   return (
-    <main className="flex min-h-screen font-mono">
-      <Terminal />
-    </main>
+    <PortfolioLanding />
   );
 }

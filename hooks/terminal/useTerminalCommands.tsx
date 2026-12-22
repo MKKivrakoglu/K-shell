@@ -1,8 +1,9 @@
 
 import { ReactNode } from "react";
 import { useRouter } from "next/navigation";
-import { COMMAND, COMMAND_DESCRIPTION, RESPONSE, ROUTE_DESCRIPTIONS } from "@/constants/terminal";
+import { RESPONSE, ROUTE_DESCRIPTIONS } from "@/constants/terminal";
 import TerminalResponse from "@/components/terminal/TerminalResponse";
+import { COMMAND, COMMAND_DESCRIPTION } from "@/lib/terminal/commands";
 
 const ROUTES = {
     home: "/",
@@ -66,11 +67,11 @@ export function useTerminalCommands(clearTerminal: () => void) {
             description: COMMAND_DESCRIPTION[COMMAND.HELP],
             execute: () => (
                 <TerminalResponse>
-                    <div className="flex flex-col gap-1">
-                        <p className="mb-2">Available commands:</p>
+                    <div className="flex flex-col">
+                        <p>Available commands:</p>
 
                         {Object.entries(commands).map(([name, definition]) => (
-                            <div key={name} className="flex gap-4">
+                            <div key={name} className="flex w-32">
                                 <span className="w-24 shrink-0">
                                     {name}
                                 </span>
@@ -83,8 +84,8 @@ export function useTerminalCommands(clearTerminal: () => void) {
             ),
         },
 
-        [COMMAND.EXPLAIN]: {
-            description: COMMAND_DESCRIPTION[COMMAND.EXPLAIN],
+        [COMMAND.MANUAL]: {
+            description: COMMAND_DESCRIPTION[COMMAND.MANUAL],
             execute: (args) => {
                 const route = args[0];
 
